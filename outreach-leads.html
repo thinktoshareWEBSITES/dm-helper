@@ -2650,23 +2650,9 @@
            but genuinely not yet messaged per the real record, not per the dashboard's own
            click-a-checkbox "done" state (those two can drift apart, which is what caused this). */
         const SO_ACCEPTED_SEED = [
-          {key:"france::adrien-bocquillon", name:"Adrien BOCQUILLON", company:"BABYCHOU", url:"https://www.linkedin.com/in/adrien-bocquillon", acceptedOn:"2026-12-10"},
-          {key:"france::audrey-atsain", name:"Audrey ATSAIN", company:"SELARL ATSAIN AVOCAT", url:"https://www.linkedin.com/in/audrey-atsain-3831a0125/", acceptedOn:"2026-12-11"},
-          {key:"france::camille-geley", name:"Camille GELEY", company:"LAMARQUE.", url:"https://www.linkedin.com/in/camille-geley/", acceptedOn:"2026-12-10"},
-          {key:"france::catherine-tournut", name:"Catherine TOURNUT", company:"RÉSOLUMENT IMMO", url:"https://www.linkedin.com/in/catherinetournut/", acceptedOn:"2026-12-11"},
-          {key:"france::brigitte-trichet", name:"BRIGITTE TRICHET", company:"HEMERIA", url:"https://www.linkedin.com/in/brigitte-trichet/", acceptedOn:"2026-12-10"},
-          {key:"france::christophe-velin", name:"CHRISTOPHE VELIN", company:"YEKREA", url:"https://www.linkedin.com/in/christophe-velin/", acceptedOn:"2026-12-10"},
-          {key:"france::clement-lafon", name:"CLÉMENT LAFON", company:"ICC FINANCE FIGEAC", url:"https://www.linkedin.com/in/cl%C3%A9ment-lafon-110738b9/", acceptedOn:"2026-12-12"},
-          {key:"france::corentin-dutoit", name:"CORENTIN DUTOIT", company:"Logifinances", url:"https://www.linkedin.com/in/corentin-dutoit/", acceptedOn:"2026-12-12"},
-          {key:"france::corentin-hamon", name:"CORENTIN HAMON", company:"CEZEMBRE AVOCAT", url:"https://www.linkedin.com/in/corentin-hamon-ab7a488b/", acceptedOn:"2026-12-10"},
-          {key:"france::corentin-janvier", name:"CORENTIN JANVIER", company:"CLARITY WEB", url:"https://www.linkedin.com/in/corentin-janvier-917314144/", acceptedOn:"2026-12-10"},
-          {key:"france::cyril-prouvot", name:"CYRIL PROUVOT", company:"PIC DIGITAL", url:"https://www.linkedin.com/in/cyril-prouvot/", acceptedOn:"2026-12-12"},
-          {key:"france::cecile-beauvieux", name:"CÉCILE BEAUVIEUX", company:"INSIGHT DEVELOPPEMENT", url:"https://www.linkedin.com/in/c%C3%A9cilebeauvieux/", acceptedOn:"2026-12-12"},
-          {key:"france::cedric-couralet", name:"CÉDRIC COURALET", company:"Axa", url:"https://www.linkedin.com/in/cedric-couralet-78318994/", acceptedOn:"2026-12-12"},
-          {key:"france::cedric-ferre", name:"CÉDRIC FERRE", company:"Abeille assurances", url:"https://www.linkedin.com/in/c%C3%A9dric-ferre-43a380b3/", acceptedOn:"2026-12-12"}
         ];
         const SO_ACCEPTED_QUEUE_KEY = 'soAcceptedQueueData';
-        const SO_ACCEPTED_DATA_VERSION = 58; // bumped 2026-12-12: clean overwrite, cumulative. The 6 from SO_ACCEPTED_DATA_VERSION=57 (Dec11) still have no dm_sent_date so they carry forward unchanged (Bocquillon, Geley, Trichet, Velin, Hamon, Janvier), plus 8 new from the Dec12 acceptance check: 2 auto-verified (Atsain, Tournut), 6 manually confirmed after the same stale france_candidates_sorted.json false-review flag as Dec11 (Ferre, Prouvot, Beauvieux, Couralet, Lafon, Dutoit -- all verified directly against france_master_unresolved.json by name+company, see feedback-souranka-build-pipeline-bugs.md point 12, which keeps recurring since the underlying script fix hasn't been made yet). 14 total, all cross-checked against connection-request-tracking-log.csv (accepted_date filled, dm_sent_date empty). Note: Audrey Atsain's company is a law firm (SELARL ATSAIN AVOCAT) -- she's fine to keep here since her connection request predates the Dec12 no-lawyers rule, that rule only blocks future sourcing, not existing accepts.
+        const SO_ACCEPTED_DATA_VERSION = 59; // bumped 2026-12-12: owner confirmed all 14 from v58 were DMed today -- cleared to empty. dm_sent_date=2026-12-12 set in connection-request-tracking-log.csv for all 14 (Bocquillon, Atsain, Geley, Tournut, Trichet, Velin, Lafon, Dutoit, Hamon, Janvier, Prouvot, Beauvieux, Couralet, Ferre); 2026-12-12 (Souranka)-connection-dms.csv built as the record.
 
         function soAcceptedMsg(name, company){
             const fn = paCleanFirstName(name);
