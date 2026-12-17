@@ -2645,14 +2645,9 @@
            but genuinely not yet messaged per the real record, not per the dashboard's own
            click-a-checkbox "done" state (those two can drift apart, which is what caused this). */
         const SO_ACCEPTED_SEED = [
-          {key:"france::arthur-chatelain", name:"ARTHUR CHATELAIN", company:"Terre Sauvage", url:"https://www.linkedin.com/in/arthur-chatelain-terre-sauvage-paysagiste/", lastActive:""},
-          {key:"france::aurelien-badin", name:"AURELIEN BADIN", company:"ESPACES ATYPIQUES", url:"https://www.linkedin.com/in/aur%C3%A9lien-badin-83429a105/", lastActive:""},
-          {key:"france::alexis-aurely", name:"ALEXIS AURELY", company:"Aurely peinture", url:"https://www.linkedin.com/in/alexis-aurely-b212891a0/", lastActive:""},
-          {key:"france::benjamin-groleau", name:"BENJAMIN GROLEAU", company:"Decré Patrimoine", url:"https://www.linkedin.com/in/benjamin-g-1732851b6/", lastActive:""},
-          {key:"france::david-bilap", name:"DAVID BILAP", company:"HAPPY PC", url:"https://www.linkedin.com/in/david-bilap-14307182/", lastActive:""}
         ];
         const SO_ACCEPTED_QUEUE_KEY = 'soAcceptedQueueData';
-        const SO_ACCEPTED_DATA_VERSION = 66; // bumped 2026-12-16: daily_acceptance_check.js run (Dec17 pipeline start) found 5 new accepts. Arthur Chatelain, Aurelien Badin, Alexis Aurely and Benjamin Groleau auto-confirmed vs the legacy master (france_candidates_sorted.json). David Bilap was flagged "not found" per the known bug #12/#15 gap and manually re-verified by name against france_master_unresolved.json (HAPPY PC, Saint Malo, Computer Retailer) -- confirmed real BNI member, accepted_date set to 2026-12-16.
+        const SO_ACCEPTED_DATA_VERSION = 67; // bumped 2026-12-17: owner confirmed via "create the csvs for 17th" that all 5 people from v66 (Arthur Chatelain, Aurelien Badin, Alexis Aurely, Benjamin Groleau, David Bilap) were DMed. dm_sent_date=2026-12-17 set for all 5 in connection-request-tracking-log.csv and they're in 2026-12-17 (Souranka)-connection-dms.csv. Cleared to empty per the clean-overwrite rule.
 
         function soAcceptedMsg(name, company){
             const fn = paCleanFirstName(name);
