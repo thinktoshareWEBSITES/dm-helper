@@ -2644,13 +2644,9 @@
            but genuinely not yet messaged per the real record, not per the dashboard's own
            click-a-checkbox "done" state (those two can drift apart, which is what caused this). */
         const SO_ACCEPTED_SEED = [
-          {key:"france::ashley-somai", name:"ASHLEY SOMAÏ", company:"ATELIER FITNESS", url:"https://www.linkedin.com/in/ashley-soma%C3%AF-2b0738295/", lastActive:""},
-          {key:"france::benjamin-bondoux", name:"BENJAMIN BONDOUX", company:"Epc vaucluse 84", url:"https://www.linkedin.com/in/%F0%9F%92%A1%E2%80%8B-benjamin-bondoux-%F0%9F%92%A1%E2%80%8B-9a523374/", lastActive:""},
-          {key:"france::audrey-mutter", name:"AUDREY MUTTER", company:"ODRE Home et Office Organiser", url:"https://www.linkedin.com/in/audreymutter-odre-homeofficeorganiser/", lastActive:""},
-          {key:"france::damien-vilcot", name:"DAMIEN VILCOT", company:"LE CONSERVATEUR", url:"https://www.linkedin.com/in/damien-vilcot/", lastActive:""}
         ];
         const SO_ACCEPTED_QUEUE_KEY = 'soAcceptedQueueData';
-        const SO_ACCEPTED_DATA_VERSION = 68; // bumped 2026-12-17 (Dec18 pipeline-start acceptance check, run against Dec17's sends + historical pending pool): 5 new accepts found. 3 auto-confirmed vs the legacy france_candidates_sorted.json master (Ashley Somaï idx1384, Benjamin Bondoux idx1541, Audrey Mutter idx1417) -- accepted_date already auto-written by daily_acceptance_check.js. 2 flagged for manual review (not in legacy master), both verified real BNI members by name match vs france_master_unresolved.json and manually overridden with accepted_date=2026-12-17: Damien Vilcot (LE CONSERVATEUR, Financial Advisor -- included here) and Coralie Marin (MARIN AVOCATS, Real Estate Law -- recorded as accepted in connection-request-tracking-log.csv but DELIBERATELY EXCLUDED from this Accepted/DM queue: she's a lawyer, standing no-lawyers policy, flagged for owner's manual decision before any DM). So 4 of 5 confirmed accepts are queued here, not 5.
+        const SO_ACCEPTED_DATA_VERSION = 69; // bumped 2026-12-18: owner confirmed via "time to create the csvs" that all 4 people from v68 (Ashley Somaï, Benjamin Bondoux, Audrey Mutter, Damien Vilcot) were DMed. dm_sent_date=2026-12-18 set for all 4 in connection-request-tracking-log.csv and they're in 2026-12-18 (Souranka)-connection-dms.csv. Coralie Marin (the 5th v68 accept, excluded as a lawyer) was never in this seed and still awaits the owner's manual decision -- her row in the tracking log has accepted_date but no dm_sent_date. Cleared to empty per the clean-overwrite rule.
 
         function soAcceptedMsg(name, company){
             const fn = paCleanFirstName(name);
