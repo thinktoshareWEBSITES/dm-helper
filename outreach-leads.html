@@ -2662,11 +2662,9 @@
            but genuinely not yet messaged per the real record, not per the dashboard's own
            click-a-checkbox "done" state (those two can drift apart, which is what caused this). */
         const SO_ACCEPTED_SEED = [
-          {key:"france::benoit-deschamps", name:"BENOIT DESCHAMPS", company:"EBMD", url:"https://www.linkedin.com/in/beno%C3%AEt-deschamps-09a7426/", lastActive:""},
-          {key:"france::benedicte-de-pous", name:"BÉNÉDICTE DE POUS", company:"DOMAINE DES TROIS GOUTTES", url:"https://www.linkedin.com/in/benedicte-de-pous-a92a1b101/", lastActive:""}
         ];
         const SO_ACCEPTED_QUEUE_KEY = 'soAcceptedQueueData';
-        const SO_ACCEPTED_DATA_VERSION = 70; // bumped 2026-12-20 (Dec21 pipeline-start acceptance check, run against Dec18's sends + historical pending pool -- no check ran Dec19/20): 3 new accepts found. 2 auto-confirmed vs the legacy france_candidates_sorted.json master (Benoit Deschamps idx1588, Bénédicte de Pous idx1630, both from the Dec18 batch) -- accepted_date already auto-written by daily_acceptance_check.js, queued here. 1 flagged for manual review (not in legacy master), verified as a real BNI member by name match vs france_master_unresolved.json and manually overridden with accepted_date=2026-12-20: Cédric Drollet (Agence AXA Cédric DROLLET, Commercial Insurance) -- recorded as accepted in connection-request-tracking-log.csv but DELIBERATELY EXCLUDED from this Accepted/DM queue: AXA-affiliated enterprise-scale agent, same exclusion basis as Bertrand Adoue during Dec18 screening, flagged for owner's manual decision before any DM. So 2 of 3 confirmed accepts are queued here, not 3.
+        const SO_ACCEPTED_DATA_VERSION = 71; // bumped 2026-12-21: owner confirmed via "create the csvs for 21st dec" that both people from v70 (Benoit Deschamps, Bénédicte de Pous) were DMed. dm_sent_date=2026-12-21 set for both in connection-request-tracking-log.csv and they're in 2026-12-21 (Souranka)-connection-dms.csv. Cédric Drollet (the 3rd v70 accept, excluded as an AXA-affiliated agent) was never in this seed and still awaits the owner's manual decision -- his row in the tracking log has accepted_date but no dm_sent_date. Cleared to empty per the clean-overwrite rule.
 
         function soAcceptedMsg(name, company){
             const fn = paCleanFirstName(name);
