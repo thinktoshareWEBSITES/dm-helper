@@ -1206,6 +1206,7 @@
         <button class="sub-tab" id="paSubFu" onclick="switchParagSub('followup')">&#128276; Needs Follow-Up <span id="paFuCount">(0)</span></button>
       </div>
 
+      <div id="paSummaryBanner" class="so-summary-banner"></div>
       <div id="paLiSub" style="display:none">
         <div class="controls">
           <div class="search-box">
@@ -2093,6 +2094,7 @@
             const listEl = document.getElementById(PA_LIST_IDS[platform]);
             const statsEl = document.getElementById(PA_STATS_IDS[platform]);
             if (statsEl) statsEl.textContent = pending.length + ' pending · ' + doneCount + ' already sent';
+            paRenderSummaryBanner();
             if (!listEl) return;
 
             listEl.innerHTML = pending.map(item => {
@@ -2278,6 +2280,30 @@
             return items;
         }
 
+        // Parag at-a-glance counter (owner 2026-12-23: "like the Souranka one"). Same look as soRenderSummaryBanner.
+        // Instagram rows only for accounts whose tab is shown (restricted accounts are hidden), unless they still hold leads.
+        function paRenderSummaryBanner(){
+            const el = document.getElementById('paSummaryBanner');
+            if (!el) return;
+            const q = paQueueSeedIfEmpty();
+            const count = (items) => { const p = items.filter(x => !x.done).length; return [p, items.length - p]; };
+            const row = (label, c, pendWord, doneWord) => '<div class="so-summary-row"><span>' + label + '</span><span><b>' + c[0] + '</b> ' + pendWord + ' &middot; ' + c[1] + ' ' + doneWord + '</span></div>';
+            let html = row('&#128142; Sales Navigator (today\'s batch)', count(q.linkedin || []), 'pending', 'sent');
+            [['instagram_bwp', 'paSubIgBwp', 'paragnandyroytts'], ['instagram_pnb', 'paSubIgPnb', 'paragnandybni'], ['instagram_pgb', 'paSubIgPgb', 'paragbni']].forEach(function (x) {
+                const items = q[x[0]] || [];
+                const tab = document.getElementById(x[1]);
+                if (tab && tab.style.display === 'none' && !items.length) return;
+                html += row('&#128248; Instagram ' + x[2] + ' (today\'s batch)', count(items), 'pending', 'sent');
+            });
+            [['facebook', 'Facebook'], ['twitter', 'Twitter / X']].forEach(function (x) {
+                const items = q[x[0]] || [];
+                if (items.length) html += row(x[1] + ' (today\'s batch)', count(items), 'pending', 'sent');
+            });
+            html += row('&#129309; Connection Requests (today\'s batch)', count(q.linkedin_connect || []), 'pending', 'sent');
+            html += row('&#9989; Connection Accepted (latest batch)', count(paAcceptedQueueSeedIfEmpty()), 'waiting on a DM', 'already DMed');
+            el.innerHTML = html;
+        }
+
         function paRenderAccepted(){
             const items = paAcceptedQueueSeedIfEmpty();
             const pending = items.filter(x => !x.done).sort((a, b) => a.addedAt - b.addedAt);
@@ -2285,6 +2311,7 @@
 
             const statsEl = document.getElementById('paAcceptedStats');
             if (statsEl) statsEl.textContent = pending.length + ' ready to DM · ' + doneCount + ' already messaged';
+            paRenderSummaryBanner();
             const listEl = document.getElementById('paAcceptedLeadsList');
             if (!listEl) return;
 
