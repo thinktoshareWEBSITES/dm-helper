@@ -2663,12 +2663,9 @@
            but genuinely not yet messaged per the real record, not per the dashboard's own
            click-a-checkbox "done" state (those two can drift apart, which is what caused this). */
         const SO_ACCEPTED_SEED = [
-          {key:"france::anthony-frosio", name:"ANTHONY FROSIO", company:"Bel'Air", url:"https://www.linkedin.com/in/anthony-frosio-68a376182/", lastActive:""},
-          {key:"france::chakib-nasraoui", name:"CHAKIB NASRAOUI", company:"SECURSENSE", url:"https://www.linkedin.com/in/chakib-nasraoui-1a237b64/", lastActive:""},
-          {key:"france::cedric-protin", name:"CEDRIC PROTIN", company:"SCP INFO", url:"https://www.linkedin.com/in/cedric-protin-scpinfo/", lastActive:""}
         ];
         const SO_ACCEPTED_QUEUE_KEY = 'soAcceptedQueueData';
-        const SO_ACCEPTED_DATA_VERSION = 72; // bumped 2026-12-21 (Dec22 pipeline start): daily_acceptance_check.js run against Dec21's sends + full pending pool (622 pending before, 619 after) found 3 new auto-confirmed acceptances (Anthony Frosio idx1255-FAIL, Chakib Nasraoui idx1769-PASS, Cedric Protin idx1755-REVIEW) -- all 3 found in master BNI export, verdict tag doesn't gate inclusion per established precedent, accepted_date already set to 2026-12-21 for all 3 by the script itself. Cédric Drollet was flagged again as accepted-but-unverifiable (same person as v70/v71, still excluded as an AXA-affiliated agent) -- no change, still awaiting owner's manual decision, accepted_date already recorded, no dm_sent_date.
+        const SO_ACCEPTED_DATA_VERSION = 73; // bumped 2026-12-22: owner confirmed via "Create the CSVs" that all 3 people from v72 (Anthony Frosio, Chakib Nasraoui, Cedric Protin) were DMed. dm_sent_date=2026-12-22 set for all 3 in connection-request-tracking-log.csv and they're in 2026-12-22 (Souranka)-connection-dms.csv. Cédric Drollet (still excluded as an AXA-affiliated agent) and Coralie Marin (still excluded as a lawyer) were never in this seed and still await the owner's manual decision -- their tracking-log rows have accepted_date but no dm_sent_date. Cleared to empty per the clean-overwrite rule.
 
         function soAcceptedMsg(name, company){
             const fn = paCleanFirstName(name);
