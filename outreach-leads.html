@@ -2300,14 +2300,9 @@
            but genuinely not yet messaged per the real record, not per the dashboard's own
            click-a-checkbox "done" state (those two can drift apart, which is what caused this). */
         const SO_ACCEPTED_SEED = [
-          {key:"france::christophe-charronneau", name:"CHRISTOPHE CHARRONNEAU", company:"Payskills", url:"https://www.linkedin.com/in/christophecharronneau/", lastActive:""},
-          {key:"france::benjamin-mordacque", name:"BENJAMIN MORDACQUE", company:"JB2M", url:"https://www.linkedin.com/in/benjamin-mordacque/", lastActive:""},
-          {key:"france::chloe-lepretre", name:"CHLOË LEPRETRE", company:"Impul'C", url:"https://www.linkedin.com/in/chlo%C3%AB-lepr%C3%AAtre-a87395103/", lastActive:""},
-          {key:"france::christine-muet", name:"CHRISTINE MUET", company:"LA COMPAGNIE DES PAYES", url:"https://www.linkedin.com/in/christine-muet-le-faucheur/", lastActive:""},
-          {key:"france::camille-dantel", name:"CAMILLE DANTEL", company:"DANTELEC", url:"https://www.linkedin.com/in/camille-dantel-376422292/", lastActive:""}
         ];
         const SO_ACCEPTED_QUEUE_KEY = 'soAcceptedQueueData';
-        const SO_ACCEPTED_DATA_VERSION = 74; // bumped 2026-12-22 (Dec23 pipeline start): daily_acceptance_check.js run against Dec22's sends + full pending pool (638 pending before, 633 after) found 5 new auto-confirmed acceptances (Christophe Charronneau idx1893-FAIL, Benjamin Mordacque idx1568-REVIEW, Chloë Lepretre idx1831-REVIEW, Christine Muet idx1876-FAIL, Camille Dantel idx1642-REVIEW) -- all 5 found in master BNI export, accepted_date already set to 2026-12-22 for all 5 by the script itself. 0 flagged for manual review this run (the Cédric Drollet stale-duplicate-row bug fixed earlier today means he no longer spuriously reappears in that section -- confirmed by this run's clean output). Also fixed a bigger version of the same data-integrity bug found again while starting this build: daily_acceptance_check.js's own parseCSV/toCSV were naive (not quote-aware), so the script itself re-truncated Coralie Marin/Cédric Drollet/Damien Vilcot's notes fields on its Dec22 run, undoing the 2026-12-21 manual fix. Rewrote both functions to be properly quote-aware and re-fixed the 3 notes fields again -- this time the fix should survive future script runs.
+        const SO_ACCEPTED_DATA_VERSION = 75; // bumped 2026-12-23: owner confirmed via "create it" that the Dec23 connection-dms queue (Christophe Charronneau, Benjamin Mordacque, Chloë Lepretre, Christine Muet, Camille Dantel) was actually DMed. Built 2026-12-23 (Souranka)-connection-dms.csv for these 5, set dm_sent_date=2026-12-23 for all 5 in connection-request-tracking-log.csv, and cleared this seed to empty since the queue is now fully worked.
 
         function soAcceptedMsg(name, company){
             const fn = paCleanFirstName(name);
