@@ -2299,15 +2299,9 @@
            each time: only rows with accepted_date filled AND dm_sent_date empty -- i.e. accepted
            but genuinely not yet messaged per the real record, not per the dashboard's own
            click-a-checkbox "done" state (those two can drift apart, which is what caused this). */
-        const SO_ACCEPTED_SEED = [
-          {key:"france::celia-vepori", name:"CELIA VEPORI", company:"A Perla Rara", url:"https://www.linkedin.com/in/c%C3%A9lia-vepori-lucciardi-1222a9aa/", lastActive:""},
-          {key:"france::benoit-baton", name:"BENOIT BATON", company:"2b métal", url:"https://www.linkedin.com/in/benoit-baton-58314b69/", lastActive:""},
-          {key:"france::anais-moreno", name:"ANAÏS MORENO", company:"AMS Home Designer", url:"https://www.linkedin.com/in/anais-moreno-46605b146/", lastActive:""},
-          {key:"france::christophe-castenetto", name:"CHRISTOPHE CASTENETTO", company:"LE CONSERVATEUR", url:"https://www.linkedin.com/in/christophe-castenetto-le-conservateur-a002a448/", lastActive:""},
-          {key:"france::cedric-baudier", name:"CEDRIC BAUDIER", company:"Entreprise BAUDIER", url:"https://www.linkedin.com/in/cedric-baudier-61714a153/", lastActive:""}
-        ];
+        const SO_ACCEPTED_SEED = [];
         const SO_ACCEPTED_QUEUE_KEY = 'soAcceptedQueueData';
-        const SO_ACCEPTED_DATA_VERSION = 76; // bumped 2026-12-24: daily_acceptance_check.js run against Dec23's sends + full pending pool (653 pending before, 648 after) found 5 new auto-confirmed acceptances (Celia Vepori idx1762-REVIEW, Benoit Baton idx1580-PASS, Anaïs Moreno idx1152-REVIEW, Christophe Castenetto idx1890-FAIL -- accepted fast, sent just yesterday in the Dec23 batch, Cedric Baudier idx1745-PASS). All 5 verified vs master BNI export, accepted_date set to 2026-12-23 for all 5 by the script itself. 0 flagged for manual review this run.
+        const SO_ACCEPTED_DATA_VERSION = 77; // bumped 2026-12-24: owner confirmed via "csvs for 24th please" that the Dec24 accepted-queue (Celia Vepori, Benoit Baton, Anaïs Moreno, Christophe Castenetto, Cedric Baudier) was actually DMed. Built 2026-12-24 (Souranka)-connection-dms.csv for these 5, set dm_sent_date=2026-12-24 for all 5 in connection-request-tracking-log.csv, and cleared this seed to empty since the queue is now fully worked.
 
         function soAcceptedMsg(name, company){
             const fn = paCleanFirstName(name);
