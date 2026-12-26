@@ -2299,16 +2299,9 @@
            each time: only rows with accepted_date filled AND dm_sent_date empty -- i.e. accepted
            but genuinely not yet messaged per the real record, not per the dashboard's own
            click-a-checkbox "done" state (those two can drift apart, which is what caused this). */
-        const SO_ACCEPTED_SEED = [
-          {key:"france::cedric-colpin", name:"CEDRIC COLPIN", company:"Les Cocottes en Scène", url:"https://www.linkedin.com/in/cedric-colpin-019102bb/", lastActive:""},
-          {key:"france::benjamin-sausset", name:"BENJAMIN SAUSSET", company:"SAUSSET automobiles Peugeot et Citroën", url:"https://www.linkedin.com/in/benjamin-sausset-877504185/", lastActive:""},
-          {key:"france::ludovic-darsin", name:"LUDOVIC DARSIN", company:"AGENCE ICI", url:"http://linkedin.com/in/ludovic-darsin", lastActive:""},
-          {key:"france::benjamin-villeseche", name:"BENJAMIN VILLESÈCHE", company:"GAN ASSURANCES", url:"https://www.linkedin.com/in/benjamin-villes%C3%A8che-26562612/", lastActive:""},
-          {key:"france::flora-pollefoort", name:"FLORA POLLEFOORT", company:"Sense & Beyond", url:"https://www.linkedin.com/in/flora-pollefoort-marketing-experience-client/", lastActive:""},
-          {key:"france::loic-ventaja", name:"LOÏC VENTAJA", company:"Century 21", url:"https://www.linkedin.com/in/loicventaja/", lastActive:""}
-        ];
+        const SO_ACCEPTED_SEED = [];
         const SO_ACCEPTED_QUEUE_KEY = 'soAcceptedQueueData';
-        const SO_ACCEPTED_DATA_VERSION = 78; // bumped 2026-12-26: daily_acceptance_check.js run against Dec24's sends + full pending pool (668 pending before, 662 after) found 6 new auto-confirmed acceptances (Cedric Colpin idx1748-PASS, Benjamin Sausset idx1575-PASS, Ludovic Darsin idx197-PASS -- sent just 2 days ago in the Dec24 batch, Benjamin Villeseche idx1577-REVIEW, Flora Pollefoort idx388-ERROR -- sent 2 days ago, Loïc Ventaja idx192-PASS -- also sent 2 days ago). All 6 verified vs master BNI export, accepted_date set to 2026-12-25 for all 6 by the script itself. 0 flagged for manual review this run. Note: the script's own write-back raced with this session's Dec26 batch append (script read the file at launch, held it in memory for its ~20min run, then wrote back on exit) and silently dropped the 20 just-appended Dec26 rows -- caught via the standard post-write row-count check, fixed by re-running the append after the script's write completed. Re-verified: 907 rows, 0 corruption, both the 6 accepted_date updates and the 20 Dec26 rows intact.
+        const SO_ACCEPTED_DATA_VERSION = 79; // bumped 2026-12-26: owner confirmed via "create the csvs" that the Dec26 accepted-queue (Cedric Colpin, Benjamin Sausset, Ludovic Darsin, Benjamin Villeseche, Flora Pollefoort, Loic Ventaja) was actually DMed. Built 2026-12-26 (Souranka)-connection-dms.csv for these 6, set dm_sent_date=2026-12-26 for all 6 in connection-request-tracking-log.csv (checked no acceptance-check process was running first, per bug #17), and cleared this seed to empty since the queue is now fully worked.
 
         function soAcceptedMsg(name, company){
             const fn = paCleanFirstName(name);
