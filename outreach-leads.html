@@ -2307,10 +2307,9 @@
            but genuinely not yet messaged per the real record, not per the dashboard's own
            click-a-checkbox "done" state (those two can drift apart, which is what caused this). */
         const SO_ACCEPTED_SEED = [
-          {key:"france::christophe-lalande", name:"CHRISTOPHE LALANDE", company:"Breizh Carrelage", url:"https://www.linkedin.com/in/christophe-lalande-6a6b96138/", lastActive:""}
         ];
         const SO_ACCEPTED_QUEUE_KEY = 'soAcceptedQueueData';
-        const SO_ACCEPTED_DATA_VERSION = 82; // bumped 2026-12-29: daily_acceptance_check.js run (712 pending before, 710 after) found 2 new auto-confirmed acceptances -- Christophe Lalande idx1923-FAIL (Breizh Carrelage, sourced from banked_dec24_construction; added here) and Clara Auffret idx2028-PASS (AUFFRET Avocat). Clara Auffret is held OUT of this queue, not added: she's a lawyer, same treatment as the standing Coralie Marin hold (accepted connections with lawyers get manual owner review before any DM, per the No Lawyers rule extending past the screening stage). Also 1 flagged for manual review, not auto-confirmed and not added here either: Cyrille Le Foll (In&Fi Credits) -- accepted but not found in the master BNI export, per the standing "no DM log till confirmed" routine. accepted_date set to 2026-12-29 for the 1 added entry.
+        const SO_ACCEPTED_DATA_VERSION = 83; // bumped 2026-12-29: owner confirmed via "create the csvs" that the Dec29 accepted-queue (Christophe Lalande, Breizh Carrelage) was actually DMed. Built "2026-12-29 (Souranka)-connection-dms.csv" for this 1, set dm_sent_date=2026-12-29 in connection-request-tracking-log.csv (checked no acceptance-check process was running first, per bug #17), and cleared this seed to empty since the queue is now fully worked. Clara Auffret (lawyer, held) and Cyrille Le Foll (flagged for manual review) remain untouched, still awaiting owner resolution -- not part of this confirmation.
 
         function soAcceptedMsg(name, company){
             const fn = paCleanFirstName(name);
