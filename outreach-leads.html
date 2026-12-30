@@ -2307,12 +2307,9 @@
            but genuinely not yet messaged per the real record, not per the dashboard's own
            click-a-checkbox "done" state (those two can drift apart, which is what caused this). */
         const SO_ACCEPTED_SEED = [
-          {key:"france::annabelle-piel", name:"ANNABELLE PIEL", company:"Immopret", url:"https://www.linkedin.com/in/annabelle-piel-510873410/", lastActive:""},
-          {key:"france::aurelien-rodet", name:"AURÉLIEN RODET", company:"SAFTI", url:"https://www.linkedin.com/in/aurelien-rodet-a29070257/", lastActive:""},
-          {key:"france::christophe-le-duff", name:"CHRISTOPHE LE DUFF", company:"AU FIL DU BOIS 56", url:"https://www.linkedin.com/in/christophe-le-duff-797bb7104/", lastActive:""}
         ];
         const SO_ACCEPTED_QUEUE_KEY = 'soAcceptedQueueData';
-        const SO_ACCEPTED_DATA_VERSION = 84; // bumped 2026-12-30: daily_acceptance_check.js run (730 pending before, 727 after) found 3 new auto-confirmed acceptances -- Annabelle Piel (Immopret, sent only yesterday 2026-12-29), Aurelien Rodet (SAFTI, also sent 2026-12-29), and Christophe Le Duff (AU FIL DU BOIS 56, sourced from banked_dec24_construction). None are lawyers or brand-affiliated insurance agents, so all 3 added to this queue, accepted_date set to 2026-12-30 in the tracking log. Also 4 flagged for manual review, not auto-confirmed and not added here: Cedric Marchal (MARCHAL COACH & CO), Cyril Caracostea (KALYTERA INVEST & PIELA CONSEILS), Cedric Obriot (EPIXELIC), and the recurring Cyrille Le Foll (In&Fi Credits, flagged again, still not resolved) -- per the standing "no DM log till confirmed" routine.
+        const SO_ACCEPTED_DATA_VERSION = 85; // bumped 2026-12-30: owner confirmed via "create the csvs" that the Dec30 accepted-queue (Annabelle Piel/Immopret, Aurelien Rodet/SAFTI, Christophe Le Duff/AU FIL DU BOIS 56) was actually DMed. Built "2026-12-30 (Souranka)-connection-dms.csv" for these 3, set dm_sent_date=2026-12-30 in connection-request-tracking-log.csv (checked no acceptance-check process was running first, per bug #17), and cleared this seed to empty since the queue is now fully worked. Cedric Marchal, Cyril Caracostea, Cedric Obriot, and Cyrille Le Foll remain flagged for manual review, untouched -- not part of this confirmation.
 
         function soAcceptedMsg(name, company){
             const fn = paCleanFirstName(name);
